@@ -231,8 +231,16 @@ export const BRAND_MSRP_CATALOG: BenchmarkEntry[] = [
   { key: 'supreme', label: 'Supreme Box Logo Pullover Hoodie', category: 'apparel', typicalMsrp: 28000, minExpectedPrice: 15000, typicalCurrency: 'INR' },
   { key: 'balenciaga', label: 'Balenciaga Oversized T-Shirt', category: 'apparel', typicalMsrp: 48000, minExpectedPrice: 22000, typicalCurrency: 'INR' },
   { key: 'ralph lauren', label: 'Polo Ralph Lauren Classic Polo', category: 'apparel', typicalMsrp: 9900, minExpectedPrice: 5400, typicalCurrency: 'INR' },
-  { key: 'levi', label: 'Levi 501 Original Fit Jeans', category: 'apparel', typicalMsrp: 3999, minExpectedPrice: 1999, typicalCurrency: 'INR' },
+  { key: 'levi', label: "Levi's Cotton T-Shirt / Casual Top", category: 'apparel', typicalMsrp: 999, minExpectedPrice: 299, typicalCurrency: 'INR' },
+  { key: 'levis', label: "Levi's Cotton Round Neck T-Shirt", category: 'apparel', typicalMsrp: 999, minExpectedPrice: 299, typicalCurrency: 'INR' },
+  { key: 'levi jeans', label: "Levi's 501 Original Fit Jeans", category: 'apparel', typicalMsrp: 3999, minExpectedPrice: 1999, typicalCurrency: 'INR' },
   { key: 'zara', label: 'Zara Tailored Jacket / Shirt', category: 'apparel', typicalMsrp: 3990, minExpectedPrice: 1790, typicalCurrency: 'INR' },
+  { key: 'h&m', label: 'H&M Basic Cotton T-Shirt', category: 'apparel', typicalMsrp: 799, minExpectedPrice: 299, typicalCurrency: 'INR' },
+  { key: 'uniqlo', label: 'Uniqlo AIRism/LifeWear T-Shirt', category: 'apparel', typicalMsrp: 1490, minExpectedPrice: 790, typicalCurrency: 'INR' },
+  { key: 'gap', label: 'Gap Classic Logo T-Shirt', category: 'apparel', typicalMsrp: 1999, minExpectedPrice: 799, typicalCurrency: 'INR' },
+  { key: 'allen solly', label: 'Allen Solly Men Formal Shirt', category: 'apparel', typicalMsrp: 1899, minExpectedPrice: 699, typicalCurrency: 'INR' },
+  { key: 'peter england', label: 'Peter England Cotton Shirt', category: 'apparel', typicalMsrp: 1599, minExpectedPrice: 599, typicalCurrency: 'INR' },
+  { key: 'van heusen', label: 'Van Heusen Smart Casual Shirt', category: 'apparel', typicalMsrp: 1799, minExpectedPrice: 699, typicalCurrency: 'INR' },
 
   // Handbags & Leather Goods
   { key: 'maison atelier', label: 'Maison Atelier Quilted Calfskin Bag', category: 'handbags', typicalMsrp: 250000, minExpectedPrice: 140000, typicalCurrency: 'INR' },
@@ -498,7 +506,8 @@ export function evaluatePriceRisk(
   category: ProductCategory,
   userMsrp?: number,
   currency = 'INR',
-  isUnbranded = false
+  isUnbranded = false,
+  marketplace = ''
 ): PriceAnalysis {
   const { benchmarkMsrp, benchmarkSource } = resolveBenchmarkMsrp(
     brand,
@@ -511,6 +520,22 @@ export function evaluatePriceRisk(
   const discountPercent = Math.round(rawDiscountPct * 10) / 10;
 
   const isGeneric = isUnbranded || brand.trim().toLowerCase() === 'unbranded';
+
+  // Verified Indian marketplaces routinely run 40-70% promotional sales on genuine products.
+  // Scoring deep discounts as high-risk on Myntra/Amazon/Flipkart/Ajio causes false positives.
+  const lowerMarket = marketplace.toLowerCase();
+  const isVerifiedMarketplace =
+    lowerMarket.includes('myntra') ||
+    lowerMarket.includes('amazon') ||
+    lowerMarket.includes('flipkart') ||
+    lowerMarket.includes('ajio') ||
+    lowerMarket.includes('tata cliq') ||
+    lowerMarket.includes('nykaa') ||
+    lowerMarket.includes('meesho');
+
+  // If user provided their own MSRP (e.g. copied from product page MRP), treat it as the
+  // authoritative benchmark — do NOT re-score as extreme anomaly.
+  const userProvidedMsrp = userMsrp !== undefined && userMsrp !== null && Number.isFinite(Number(userMsrp)) && Number(userMsrp) > 0;
 
   let priceRiskScore = 0;
   let anomalyTier: PriceAnalysis['anomalyTier'] = 'normal';
@@ -530,15 +555,29 @@ export function evaluatePriceRisk(
       explanation = `Extremely low price of ${symbol}${safeListed.toLocaleString()} may reflect substandard or non-functional materials.`;
     }
   } else if (discountPercent >= 75) {
-    priceRiskScore = Math.min(100, Math.round(82 + (discountPercent - 75) * 0.72));
-    anomalyTier = 'extreme_anomaly';
-    explanation = `Listed at ${discountPercent.toFixed(1)}% below benchmark MSRP (${symbol}${benchmarkMsrp.toLocaleString()}). Extreme underpricing on branded goods is a primary statistical hallmark of counterfeit copies.`;
+    if (isVerifiedMarketplace) {
+      // On verified platforms, even 75%+ off can be a genuine end-of-season sale
+      priceRiskScore = Math.min(45, Math.round(30 + (discountPercent - 75) * 0.5));
+      anomalyTier = 'steep_discount';
+      explanation = `Listed at ${discountPercent.toFixed(1)}% below MRP (${symbol}${benchmarkMsrp.toLocaleString()}) on ${marketplace}. ${marketplace} frequently runs deep promotional sales on genuine branded apparel. Verify via seller's official brand authorization.`;
+    } else {
+      priceRiskScore = Math.min(100, Math.round(82 + (discountPercent - 75) * 0.72));
+      anomalyTier = 'extreme_anomaly';
+      explanation = `Listed at ${discountPercent.toFixed(1)}% below benchmark MSRP (${symbol}${benchmarkMsrp.toLocaleString()}). Extreme underpricing on branded goods is a primary statistical hallmark of counterfeit copies.`;
+    }
   } else if (discountPercent >= 50) {
-    priceRiskScore = Math.round(52 + ((discountPercent - 50) / 25) * 30);
-    anomalyTier = 'steep_discount';
-    explanation = `Listed at ${discountPercent.toFixed(1)}% below benchmark MSRP (${symbol}${benchmarkMsrp.toLocaleString()}). Markdown substantially exceeds authorized brand promotional discounts.`;
+    if (isVerifiedMarketplace) {
+      // 50-75% off on Myntra/Amazon for apparel/footwear is routine during sales
+      priceRiskScore = Math.round(15 + ((discountPercent - 50) / 25) * 15);
+      anomalyTier = userProvidedMsrp ? 'normal' : 'steep_discount';
+      explanation = `Listed at ${discountPercent.toFixed(1)}% below MRP (${symbol}${benchmarkMsrp.toLocaleString()}). Promotional discounts of this magnitude are common on ${marketplace} for genuine branded products during sale events.`;
+    } else {
+      priceRiskScore = Math.round(52 + ((discountPercent - 50) / 25) * 30);
+      anomalyTier = 'steep_discount';
+      explanation = `Listed at ${discountPercent.toFixed(1)}% below benchmark MSRP (${symbol}${benchmarkMsrp.toLocaleString()}). Markdown substantially exceeds authorized brand promotional discounts.`;
+    }
   } else if (discountPercent >= 25) {
-    priceRiskScore = Math.round(18 + ((discountPercent - 25) / 25) * 34);
+    priceRiskScore = Math.round(isVerifiedMarketplace ? 10 : 18 + ((discountPercent - 25) / 25) * 34);
     anomalyTier = 'steep_discount';
     explanation = `Moderate discount of ${discountPercent.toFixed(1)}% below benchmark MSRP (${symbol}${benchmarkMsrp.toLocaleString()}), typical of competitive secondary resale.`;
   } else if (discountPercent >= -15) {
@@ -676,8 +715,21 @@ export function evaluateSellerRisk(
       riskScore -= 15;
     }
   } else {
-    flags.push('Seller rating and review history unavailable');
-    riskScore += 10;
+    // On verified marketplaces, missing seller rating is not a concern — platform has its own vetting
+    if (
+      lowerMarket.includes('amazon') ||
+      lowerMarket.includes('flipkart') ||
+      lowerMarket.includes('myntra') ||
+      lowerMarket.includes('ajio') ||
+      lowerMarket.includes('tata cliq') ||
+      lowerMarket.includes('nykaa')
+    ) {
+      positiveSignals.push('Platform-verified seller on established marketplace');
+      riskScore -= 5;
+    } else {
+      flags.push('Seller rating and review history unavailable');
+      riskScore += 10;
+    }
   }
 
   // 3. Return policy & buyer protection
@@ -687,6 +739,7 @@ export function evaluateSellerRisk(
   } else if (
     lowerReturn.includes('7 days') ||
     lowerReturn.includes('10 days') ||
+    lowerReturn.includes('14 days') ||
     lowerReturn.includes('returnable') ||
     lowerReturn.includes('replacement')
   ) {
@@ -694,10 +747,21 @@ export function evaluateSellerRisk(
     riskScore -= 15;
   }
 
-  // 4. Marketplace escrow evaluation
-  if (lowerMarket.includes('amazon') || lowerMarket.includes('flipkart') || lowerMarket.includes('myntra')) {
+  // 4. Marketplace escrow evaluation — verified Indian platforms get strong trust boost
+  if (
+    lowerMarket.includes('myntra') ||
+    lowerMarket.includes('ajio') ||
+    lowerMarket.includes('tata cliq') ||
+    lowerMarket.includes('nykaa')
+  ) {
+    positiveSignals.push(`${marketplace} is a curated fashion marketplace with brand authentication programs`);
+    riskScore -= 20;
+  } else if (lowerMarket.includes('amazon') || lowerMarket.includes('flipkart')) {
     positiveSignals.push(`${marketplace} escrow & delivery buyer protection applies`);
-    riskScore -= 10;
+    riskScore -= 15;
+  } else if (lowerMarket.includes('meesho') || lowerMarket.includes('snapdeal')) {
+    positiveSignals.push(`${marketplace} basic buyer protection applies`);
+    riskScore -= 5;
   } else if (lowerMarket.includes('whatsapp') || lowerMarket.includes('direct') || lowerMarket.includes('telegram')) {
     flags.push('Off-platform unescrowed transaction channel');
     riskScore += 50;

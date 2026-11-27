@@ -320,7 +320,7 @@ export function createApp(): Express {
       }
 
       // 1. Dynamic price, keyword, and seller risk scoring
-      const priceAnalysis = evaluatePriceRisk(listedPrice, brand, category, referenceMsrp, currency, isUnbranded);
+      const priceAnalysis = evaluatePriceRisk(listedPrice, brand, category, referenceMsrp, currency, isUnbranded, marketplace);
       const keywordAnalysis = evaluateKeywordRisk(title, description, sellerName);
       const sellerAnalysis = evaluateSellerRisk(sellerName, sellerRating, marketplace, returnPolicy);
 
