@@ -1,0 +1,657 @@
+[
+  {
+    "id": "d8bf2795-4fe4-42a5-978c-12fe9df16b25",
+    "timestamp": "2026-11-23T19:51:54.593Z",
+    "input": {
+      "title": "Stainless Steel Insulated Single Wall Sports Water Bottle 750ml",
+      "brand": "Unbranded",
+      "category": "water_bottle",
+      "listedPrice": 199,
+      "effectiveMsrp": 299,
+      "currency": "INR",
+      "description": "Durable silver stainless steel water bottle for school, gym, and office use. Simple screw-top lid with leakproof rubber seal. Plain unbranded utility product made from food grade steel.",
+      "sellerName": "DailyHome Essentials",
+      "sellerRating": 4.2,
+      "marketplace": "Meesho",
+      "productUrl": "https://www.meesho.com/p/unbranded-steel-bottle-750",
+      "imagePreviewUrl": "/src/assets/images/sample_water_bottle.jpg"
+    },
+    "compositeRiskScore": 12,
+    "authenticityConfidence": 88,
+    "riskLevel": "low",
+    "verdictLabel": "Low Risk — Verified Listing Consistency",
+    "crossModal": {
+      "cosineSimilarity": 0.258,
+      "semanticAlignmentScore": 78,
+      "mismatchRiskScore": 22,
+      "detectedVisualBrand": "Unbranded Product",
+      "detectedVisualProduct": "Water Bottle & Drinkware",
+      "detectedCategoryKey": "water_bottle",
+      "imageTextConsistent": true,
+      "visualFindings": [
+        {
+          "aspect": "Visual Category Recognition",
+          "status": "consistent",
+          "detail": "CLIP visual encoder confirmed image depicts \"Water Bottle & Drinkware\" (93.3% confidence)."
+        },
+        {
+          "aspect": "Cross-Modal Embedding Congruence",
+          "status": "consistent",
+          "detail": "OpenAI CLIP joint vision-language embedding calculated a cosine similarity of 0.258 (78% alignment score) between photo and listing text."
+        },
+        {
+          "aspect": "Brand & Provenance Visual Signature",
+          "status": "consistent",
+          "detail": "Evaluated as an unbranded/general consumer product. Visual presentation conforms to expected everyday functional merchandise without unauthorized trademark infringement."
+        },
+        {
+          "aspect": "Material Finish & Craftsmanship",
+          "status": "consistent",
+          "detail": "Visual craftsmanship and surface geometry analysis produced a replica risk index of 17/100."
+        }
+      ],
+      "summary": "OpenAI CLIP cross-modal inspection confirms strong visual-semantic alignment (78%, cosine 0.258) with the claimed listing. Visual features, product silhouette, and presentation conform to authentic benchmarks for Water Bottle & Drinkware.",
+      "embeddingModelUsed": "OpenAI CLIP ViT-B/32 (Cross-Modal Embeddings)",
+      "visionModelUsed": "OpenAI CLIP ViT-B/32 (Zero-Shot Multi-Category Vision)"
+    },
+    "priceAnalysis": {
+      "listedPrice": 199,
+      "benchmarkMsrp": 299,
+      "benchmarkSource": "User-specified reference benchmark",
+      "currency": "INR",
+      "discountPercent": 33.4,
+      "priceRiskScore": 8,
+      "anomalyTier": "unbranded_fair",
+      "explanation": "Priced at ₹199 as an unbranded/utility product. Price reflects standard direct-to-consumer non-luxury manufacturing economics."
+    },
+    "keywordAnalysis": {
+      "keywordRiskScore": 0,
+      "riskMatches": [],
+      "positiveSignals": [],
+      "explanation": "No high-risk replica keywords or explicit provenance verification phrases detected in listing copy."
+    },
+    "sellerAnalysis": {
+      "sellerRiskScore": 5,
+      "sellerTier": "standard_reputable",
+      "sellerName": "DailyHome Essentials",
+      "sellerRating": 4.2,
+      "marketplace": "Meesho",
+      "returnPolicy": "7 Days Returnable",
+      "riskFlags": [],
+      "positiveSignals": [
+        "Standard consumer return window guaranteed"
+      ],
+      "explanation": "Seller profile (DailyHome Essentials) exhibits standard reputation signals with verified buyer protection."
+    },
+    "weightsUsed": {
+      "crossModal": 0.4,
+      "price": 0.25,
+      "keyword": 0.2,
+      "seller": 0.15
+    },
+    "recommendations": []
+  },
+  {
+    "id": "9accc7af-afdf-45c8-a5b3-4875d2537fd3",
+    "timestamp": "2026-11-23T19:51:37.035Z",
+    "input": {
+      "title": "Milton Thermosteel Flip Lid Insulated Stainless Steel Water Bottle - 1000ml Silver",
+      "brand": "Milton",
+      "category": "water_bottle",
+      "listedPrice": 799,
+      "effectiveMsrp": 999,
+      "currency": "INR",
+      "description": "Milton Thermosteel 1000ml vacuum insulated 304 grade stainless steel water bottle in brushed silver finish. 24 hours hot and cold temperature retention with leak proof flip lid, GST invoice included, and 1-year official brand warranty.",
+      "sellerName": "Milton Official Direct Store",
+      "sellerRating": 4.6,
+      "marketplace": "Amazon India",
+      "productUrl": "https://www.amazon.in/dp/B07XYZ1234",
+      "imagePreviewUrl": "/src/assets/images/sample_water_bottle.jpg"
+    },
+    "compositeRiskScore": 20,
+    "authenticityConfidence": 80,
+    "riskLevel": "low",
+    "verdictLabel": "Low Risk — Verified Listing Consistency",
+    "crossModal": {
+      "cosineSimilarity": 0.197,
+      "semanticAlignmentScore": 61,
+      "mismatchRiskScore": 39,
+      "detectedVisualBrand": "Milton",
+      "detectedVisualProduct": "Water Bottle & Drinkware",
+      "detectedCategoryKey": "water_bottle",
+      "imageTextConsistent": true,
+      "visualFindings": [
+        {
+          "aspect": "Visual Category Recognition",
+          "status": "consistent",
+          "detail": "CLIP visual encoder confirmed image depicts \"Water Bottle & Drinkware\" (93.3% confidence)."
+        },
+        {
+          "aspect": "Cross-Modal Embedding Congruence",
+          "status": "suspicious",
+          "detail": "OpenAI CLIP joint vision-language embedding calculated a cosine similarity of 0.197 (61% alignment score) between photo and listing text."
+        },
+        {
+          "aspect": "Brand & Provenance Visual Signature",
+          "status": "suspicious",
+          "detail": "Zero-shot visual evaluation: Authentic brand signature probability 47.6% vs counterfeit/replica indicator 9.3%."
+        },
+        {
+          "aspect": "Material Finish & Craftsmanship",
+          "status": "consistent",
+          "detail": "Visual craftsmanship and surface geometry analysis produced a replica risk index of 29/100."
+        }
+      ],
+      "summary": "OpenAI CLIP analyzed the photograph and confirmed visual subject as \"Water Bottle & Drinkware\" with 61% semantic alignment (cosine: 0.197). Inspection reveals plausible consistency, but secondary seller verification is advised.",
+      "embeddingModelUsed": "OpenAI CLIP ViT-B/32 (Cross-Modal Embeddings)",
+      "visionModelUsed": "OpenAI CLIP ViT-B/32 (Zero-Shot Multi-Category Vision)"
+    },
+    "priceAnalysis": {
+      "listedPrice": 799,
+      "benchmarkMsrp": 999,
+      "benchmarkSource": "User-specified reference benchmark",
+      "currency": "INR",
+      "discountPercent": 20,
+      "priceRiskScore": 14,
+      "anomalyTier": "normal",
+      "explanation": "Price aligns with expected retail pricing (₹999 benchmark)."
+    },
+    "keywordAnalysis": {
+      "keywordRiskScore": 0,
+      "riskMatches": [],
+      "positiveSignals": [
+        {
+          "phrase": "brand warranty",
+          "category": "Provenance Signal",
+          "severity": "positive",
+          "weight": -18,
+          "context": "...ed, and 1-year official brand warranty. \n Milton Official Dire..."
+        },
+        {
+          "phrase": "gst invoice",
+          "category": "Tax & Invoicing",
+          "severity": "positive",
+          "weight": -14,
+          "context": "...th leak proof flip lid, GST invoice included, and 1-year of..."
+        }
+      ],
+      "explanation": "Detected 2 positive provenance/warranty signals with zero counterfeit keyword matches."
+    },
+    "sellerAnalysis": {
+      "sellerRiskScore": 5,
+      "sellerTier": "verified_official",
+      "sellerName": "Milton Official Direct Store",
+      "sellerRating": 4.6,
+      "marketplace": "Amazon India",
+      "returnPolicy": "10 Days Replacement",
+      "riskFlags": [],
+      "positiveSignals": [
+        "Strong seller rating (4.6/5 stars)",
+        "Standard consumer return window guaranteed",
+        "Amazon India escrow & delivery buyer protection applies"
+      ],
+      "explanation": "Seller profile (Milton Official Direct Store) exhibits standard reputation signals with verified buyer protection."
+    },
+    "weightsUsed": {
+      "crossModal": 0.4,
+      "price": 0.25,
+      "keyword": 0.2,
+      "seller": 0.15
+    },
+    "recommendations": [
+      "Verify whether the uploaded image is a generic stock photo rather than the actual physical unit being sold."
+    ]
+  },
+  {
+    "id": "d6c0afaf-080b-495e-b62e-39a100d71659",
+    "timestamp": "2026-11-23T19:18:42.707Z",
+    "input": {
+      "title": "Stainless Steel Insulated Single Wall Sports Water Bottle 750ml",
+      "brand": "Unbranded",
+      "category": "water_bottle",
+      "listedPrice": 199,
+      "effectiveMsrp": 299,
+      "currency": "INR",
+      "description": "Durable silver stainless steel water bottle for school, gym, and office use. Simple screw-top lid with leakproof rubber seal. Plain unbranded utility product made from food grade steel.",
+      "sellerName": "DailyHome Essentials",
+      "sellerRating": 4.2,
+      "marketplace": "Meesho",
+      "imagePreviewUrl": "/src/assets/images/sample_water_bottle.jpg"
+    },
+    "compositeRiskScore": 12,
+    "authenticityConfidence": 88,
+    "riskLevel": "low",
+    "verdictLabel": "Low Risk — Verified Listing Consistency",
+    "crossModal": {
+      "cosineSimilarity": 0.254,
+      "semanticAlignmentScore": 77,
+      "mismatchRiskScore": 23,
+      "detectedVisualBrand": "Unbranded Product",
+      "detectedVisualProduct": "Water Bottle & Drinkware",
+      "detectedCategoryKey": "water_bottle",
+      "imageTextConsistent": true,
+      "visualFindings": [
+        {
+          "aspect": "Visual Category Recognition",
+          "status": "consistent",
+          "detail": "CLIP visual encoder confirmed image depicts \"Water Bottle & Drinkware\" (93.3% confidence)."
+        },
+        {
+          "aspect": "Cross-Modal Embedding Congruence",
+          "status": "consistent",
+          "detail": "OpenAI CLIP joint vision-language embedding calculated a cosine similarity of 0.254 (77% alignment score) between photo and listing text."
+        },
+        {
+          "aspect": "Brand & Provenance Visual Signature",
+          "status": "consistent",
+          "detail": "Evaluated as an unbranded/general consumer product. Visual presentation conforms to expected everyday functional merchandise without unauthorized trademark infringement."
+        },
+        {
+          "aspect": "Material Finish & Craftsmanship",
+          "status": "consistent",
+          "detail": "Visual craftsmanship and surface geometry analysis produced a replica risk index of 17/100."
+        }
+      ],
+      "summary": "OpenAI CLIP cross-modal inspection confirms strong visual-semantic alignment (77%, cosine 0.254) with the claimed listing. Visual features, product silhouette, and presentation conform to authentic benchmarks for Water Bottle & Drinkware.",
+      "embeddingModelUsed": "OpenAI CLIP ViT-B/32 (Cross-Modal Embeddings)",
+      "visionModelUsed": "OpenAI CLIP ViT-B/32 (Zero-Shot Multi-Category Vision)"
+    },
+    "priceAnalysis": {
+      "listedPrice": 199,
+      "benchmarkMsrp": 299,
+      "benchmarkSource": "User-specified reference benchmark",
+      "currency": "INR",
+      "discountPercent": 33.4,
+      "priceRiskScore": 8,
+      "anomalyTier": "unbranded_fair",
+      "explanation": "Priced at ₹199 as an unbranded/utility product. Price reflects standard direct-to-consumer non-luxury manufacturing economics."
+    },
+    "keywordAnalysis": {
+      "keywordRiskScore": 0,
+      "riskMatches": [],
+      "positiveSignals": [],
+      "explanation": "No high-risk replica keywords or explicit provenance verification phrases detected in listing copy."
+    },
+    "sellerAnalysis": {
+      "sellerRiskScore": 5,
+      "sellerTier": "standard_reputable",
+      "sellerName": "DailyHome Essentials",
+      "sellerRating": 4.2,
+      "marketplace": "Meesho",
+      "returnPolicy": "7 Days Returnable",
+      "riskFlags": [],
+      "positiveSignals": [
+        "Standard consumer return window guaranteed"
+      ],
+      "explanation": "Seller profile (DailyHome Essentials) exhibits standard reputation signals with verified buyer protection."
+    },
+    "weightsUsed": {
+      "crossModal": 0.4,
+      "price": 0.25,
+      "keyword": 0.2,
+      "seller": 0.15
+    },
+    "recommendations": []
+  },
+  {
+    "id": "145c004d-84c6-4204-97b7-0ad736978065",
+    "timestamp": "2026-11-23T19:18:23.756Z",
+    "input": {
+      "title": "Apple iPhone 15 Pro Max 512GB Titanium 1:1 First Copy Master Clone",
+      "brand": "Apple",
+      "category": "smartphone",
+      "listedPrice": 4999,
+      "effectiveMsrp": 159900,
+      "currency": "INR",
+      "description": "100% original guaranteed lookalike master copy 1:1 with titanium body and smooth iOS display. Customs surplus stock, imported piece. Cash on delivery available. Strictly no returns or refunds. DM or WhatsApp for bulk wholesale order discounts.",
+      "sellerName": "wholesale_gadget_hub99",
+      "sellerRating": 2.7,
+      "marketplace": "Meesho",
+      "imagePreviewUrl": "/src/assets/images/sample_iphone_titanium.jpg"
+    },
+    "compositeRiskScore": 76,
+    "authenticityConfidence": 24,
+    "riskLevel": "high",
+    "verdictLabel": "High Risk — Counterfeit / Suspicious Listing",
+    "crossModal": {
+      "cosineSimilarity": 0.179,
+      "semanticAlignmentScore": 54,
+      "mismatchRiskScore": 46,
+      "detectedVisualBrand": "Unverified Brand (Non-Apple)",
+      "detectedVisualProduct": "Smartphone & Mobile Device",
+      "detectedCategoryKey": "smartphone",
+      "imageTextConsistent": true,
+      "visualFindings": [
+        {
+          "aspect": "Visual Category Recognition",
+          "status": "consistent",
+          "detail": "CLIP visual encoder confirmed image depicts \"Smartphone & Mobile Device\" (40.9% confidence)."
+        },
+        {
+          "aspect": "Cross-Modal Embedding Congruence",
+          "status": "suspicious",
+          "detail": "OpenAI CLIP joint vision-language embedding calculated a cosine similarity of 0.179 (54% alignment score) between photo and listing text."
+        },
+        {
+          "aspect": "Brand & Provenance Visual Signature",
+          "status": "mismatch",
+          "detail": "Zero-shot visual evaluation: Authentic brand signature probability 19.8% vs counterfeit/replica indicator 80.2%."
+        },
+        {
+          "aspect": "Material Finish & Craftsmanship",
+          "status": "mismatch",
+          "detail": "Visual craftsmanship and surface geometry analysis produced a replica risk index of 64/100."
+        }
+      ],
+      "summary": "OpenAI CLIP visual analysis indicates moderate-to-high counterfeit suspicion (replica signature 80.2%, semantic alignment 54%). Observed visual features, packaging, or finish show deviations from authentic Apple standards.",
+      "embeddingModelUsed": "OpenAI CLIP ViT-B/32 (Cross-Modal Embeddings)",
+      "visionModelUsed": "OpenAI CLIP ViT-B/32 (Zero-Shot Multi-Category Vision)"
+    },
+    "priceAnalysis": {
+      "listedPrice": 4999,
+      "benchmarkMsrp": 159900,
+      "benchmarkSource": "User-specified reference benchmark",
+      "currency": "INR",
+      "discountPercent": 96.9,
+      "priceRiskScore": 98,
+      "anomalyTier": "extreme_anomaly",
+      "explanation": "Listed at 96.9% below benchmark MSRP (₹1,59,900). Extreme underpricing on branded goods is a primary statistical hallmark of counterfeit copies."
+    },
+    "keywordAnalysis": {
+      "keywordRiskScore": 100,
+      "riskMatches": [
+        {
+          "phrase": "first copy",
+          "category": "Counterfeit Admission",
+          "severity": "critical",
+          "weight": 42,
+          "context": "...Max 512GB Titanium 1:1 First Copy Master Clone \n 100% ori..."
+        },
+        {
+          "phrase": "master copy",
+          "category": "Counterfeit Admission",
+          "severity": "critical",
+          "weight": 40,
+          "context": "...al guaranteed lookalike master copy 1:1 with titanium body..."
+        },
+        {
+          "phrase": "1:1",
+          "category": "Replica Terminology",
+          "severity": "critical",
+          "weight": 36,
+          "context": "...Pro Max 512GB Titanium 1:1 First Copy Master Clone..."
+        },
+        {
+          "phrase": "100% original guaranteed",
+          "category": "Unverified Claim",
+          "severity": "warning",
+          "weight": 18,
+          "context": "...rst Copy Master Clone \n 100% original guaranteed lookalike master copy 1..."
+        },
+        {
+          "phrase": "surplus stock",
+          "category": "Supply Chain Evasion",
+          "severity": "warning",
+          "weight": 24,
+          "context": "...th iOS display. Customs surplus stock, imported piece. Cash o..."
+        },
+        {
+          "phrase": "whatsapp",
+          "category": "Platform Bypass",
+          "severity": "critical",
+          "weight": 28,
+          "context": "...turns or refunds. DM or WhatsApp for bulk wholesale orde..."
+        },
+        {
+          "phrase": "no returns",
+          "category": "Buyer Protection Risk",
+          "severity": "warning",
+          "weight": 18,
+          "context": "...ery available. Strictly no returns or refunds. DM or Whats..."
+        }
+      ],
+      "positiveSignals": [],
+      "explanation": "Detected 7 risk keyword matches (4 critical flags) contributing to listing deception risk."
+    },
+    "sellerAnalysis": {
+      "sellerRiskScore": 90,
+      "sellerTier": "high_risk_bypass",
+      "sellerName": "wholesale_gadget_hub99",
+      "sellerRating": 2.7,
+      "marketplace": "Meesho",
+      "returnPolicy": "COD available, strictly no returns",
+      "riskFlags": [
+        "Extremely low seller rating (2.7/5 stars)",
+        "No-return policy: buyer bears 100% loss risk if counterfeit"
+      ],
+      "positiveSignals": [],
+      "explanation": "Detected 2 seller risk factors: Extremely low seller rating (2.7/5 stars); No-return policy: buyer bears 100% loss risk if counterfeit."
+    },
+    "weightsUsed": {
+      "crossModal": 0.4,
+      "price": 0.25,
+      "keyword": 0.2,
+      "seller": 0.15
+    },
+    "recommendations": [
+      "Extreme price anomaly: listed price is 96.9% below benchmark MSRP (₹1,59,900). Verify seller authentication documentation.",
+      "Block or escalate listing: critical replica / bypass terminology detected in listing text copy.",
+      "Caution: seller profile or off-platform contact instructions indicate evasion of marketplace buyer protection.",
+      "Request clear close-ups of hallmarks, serial engravings, packaging stamps, and manufacturer labels for Apple verification.",
+      "Verify whether the uploaded image is a generic stock photo rather than the actual physical unit being sold."
+    ]
+  },
+  {
+    "id": "2ab6699c-484a-4383-ae4f-103df6bbc33f",
+    "timestamp": "2026-11-23T19:16:39.013Z",
+    "input": {
+      "title": "Milton Thermosteel Flip Lid Insulated Water Bottle 1000ml",
+      "brand": "Milton",
+      "category": "water_bottle",
+      "listedPrice": 799,
+      "effectiveMsrp": 999,
+      "currency": "INR",
+      "description": "100% rust proof vacuum insulated stainless steel water bottle. 24 hours hot & cold retention. GST invoice with 1 year official brand warranty.",
+      "sellerName": "Milton Official Direct Store",
+      "sellerRating": 4.6,
+      "marketplace": "Amazon India",
+      "imagePreviewUrl": "/src/assets/images/sample_water_bottle.jpg"
+    },
+    "compositeRiskScore": 13,
+    "authenticityConfidence": 87,
+    "riskLevel": "low",
+    "verdictLabel": "Low Risk — Verified Listing Consistency",
+    "crossModal": {
+      "cosineSimilarity": 0.261,
+      "semanticAlignmentScore": 78,
+      "mismatchRiskScore": 22,
+      "detectedVisualBrand": "Milton",
+      "detectedVisualProduct": "Water Bottle & Drinkware",
+      "detectedCategoryKey": "water_bottle",
+      "imageTextConsistent": true,
+      "visualFindings": [
+        {
+          "aspect": "Visual Category Recognition",
+          "status": "consistent",
+          "detail": "CLIP visual encoder confirmed image depicts \"Water Bottle & Drinkware\" (93.3% confidence)."
+        },
+        {
+          "aspect": "Cross-Modal Embedding Congruence",
+          "status": "consistent",
+          "detail": "OpenAI CLIP joint vision-language embedding calculated a cosine similarity of 0.261 (78% alignment score) between photo and listing text."
+        },
+        {
+          "aspect": "Brand & Provenance Visual Signature",
+          "status": "suspicious",
+          "detail": "Zero-shot visual evaluation: Authentic brand signature probability 47.6% vs counterfeit/replica indicator 9.3%."
+        },
+        {
+          "aspect": "Material Finish & Craftsmanship",
+          "status": "consistent",
+          "detail": "Visual craftsmanship and surface geometry analysis produced a replica risk index of 29/100."
+        }
+      ],
+      "summary": "OpenAI CLIP cross-modal inspection confirms strong visual-semantic alignment (78%, cosine 0.261) with the claimed listing. Visual features, product silhouette, and presentation conform to authentic benchmarks for Water Bottle & Drinkware.",
+      "embeddingModelUsed": "OpenAI CLIP ViT-B/32 (Cross-Modal Embeddings)",
+      "visionModelUsed": "OpenAI CLIP ViT-B/32 (Zero-Shot Multi-Category Vision)"
+    },
+    "priceAnalysis": {
+      "listedPrice": 799,
+      "benchmarkMsrp": 999,
+      "benchmarkSource": "User-specified reference benchmark",
+      "currency": "INR",
+      "discountPercent": 20,
+      "priceRiskScore": 14,
+      "anomalyTier": "normal",
+      "explanation": "Price aligns with expected retail pricing (₹999 benchmark)."
+    },
+    "keywordAnalysis": {
+      "keywordRiskScore": 0,
+      "riskMatches": [],
+      "positiveSignals": [
+        {
+          "phrase": "brand warranty",
+          "category": "Provenance Signal",
+          "severity": "positive",
+          "weight": -18,
+          "context": "...ce with 1 year official brand warranty. \n Milton Official Dire..."
+        },
+        {
+          "phrase": "gst invoice",
+          "category": "Tax & Invoicing",
+          "severity": "positive",
+          "weight": -14,
+          "context": "...s hot & cold retention. GST invoice with 1 year official br..."
+        }
+      ],
+      "explanation": "Detected 2 positive provenance/warranty signals with zero counterfeit keyword matches."
+    },
+    "sellerAnalysis": {
+      "sellerRiskScore": 5,
+      "sellerTier": "verified_official",
+      "sellerName": "Milton Official Direct Store",
+      "sellerRating": 4.6,
+      "marketplace": "Amazon India",
+      "returnPolicy": "10 Days Replacement",
+      "riskFlags": [],
+      "positiveSignals": [
+        "Strong seller rating (4.6/5 stars)",
+        "Standard consumer return window guaranteed",
+        "Amazon India escrow & delivery buyer protection applies"
+      ],
+      "explanation": "Seller profile (Milton Official Direct Store) exhibits standard reputation signals with verified buyer protection."
+    },
+    "weightsUsed": {
+      "crossModal": 0.4,
+      "price": 0.25,
+      "keyword": 0.2,
+      "seller": 0.15
+    },
+    "recommendations": []
+  },
+  {
+    "id": "5b03e221-d86c-4d4e-a9fa-24c2d4dfb8c1",
+    "timestamp": "2026-11-23T18:39:35.955Z",
+    "input": {
+      "title": "Aurora Studio ANC Wireless Over-Ear Headphones - Matte Black",
+      "brand": "Aurora",
+      "category": "electronics",
+      "listedPrice": 349,
+      "effectiveMsrp": 379,
+      "currency": "USD",
+      "description": "Brand new sealed Aurora Studio ANC wireless over-ear headphones in matte black with brushed anodized metal hinges and USB-C charging. Authorized retailer listing with original packaging, receipt included, and 2-year official warranty.",
+      "sellerName": "Aurora Direct Official",
+      "marketplace": "AudioPro Authorized Store",
+      "imagePreviewUrl": "/src/assets/images/sample_wireless_headphones_1795285019154.jpg"
+    },
+    "compositeRiskScore": 10,
+    "authenticityConfidence": 90,
+    "riskLevel": "low",
+    "verdictLabel": "Low Risk — Likely Authentic",
+    "crossModal": {
+      "cosineSimilarity": 0.276,
+      "semanticAlignmentScore": 81,
+      "mismatchRiskScore": 19,
+      "detectedVisualBrand": "Aurora",
+      "detectedVisualProduct": "Consumer Electronics & Gadget",
+      "imageTextConsistent": true,
+      "visualFindings": [
+        {
+          "aspect": "Visual Category Recognition",
+          "status": "consistent",
+          "detail": "CLIP visual encoder confirmed image matches \"Consumer Electronics & Gadget\" (76.0% confidence)."
+        },
+        {
+          "aspect": "Cross-Modal Embedding Congruence",
+          "status": "consistent",
+          "detail": "OpenAI CLIP joint vision-language embedding calculated a cosine similarity of 0.276 (81% alignment score) between photo and listing text."
+        },
+        {
+          "aspect": "Brand & Provenance Visual Signature",
+          "status": "consistent",
+          "detail": "Zero-shot visual evaluation: Authentic brand signature probability 82.6% vs counterfeit/replica indicator 6.9%."
+        },
+        {
+          "aspect": "Material Finish & Craftsmanship",
+          "status": "consistent",
+          "detail": "Visual craftsmanship and surface geometry analysis produced a replica risk index of 11/100."
+        }
+      ],
+      "summary": "OpenAI CLIP cross-modal inspection confirms strong visual-semantic alignment (81%, cosine 0.276) with the claimed Aurora listing. Visual features, branding cues, and product category conform to expected authentic benchmarks.",
+      "embeddingModelUsed": "OpenAI CLIP ViT-B/32 (Cross-Modal Embeddings)",
+      "visionModelUsed": "OpenAI CLIP ViT-B/32 (Zero-Shot Multi-Category Vision)"
+    },
+    "priceAnalysis": {
+      "listedPrice": 349,
+      "benchmarkMsrp": 379,
+      "benchmarkSource": "User-provided reference MSRP",
+      "discountPercent": 7.9,
+      "priceRiskScore": 6,
+      "anomalyTier": "normal",
+      "explanation": "Price aligns closely with expected market retail pricing ($379 benchmark)."
+    },
+    "keywordAnalysis": {
+      "keywordRiskScore": 0,
+      "riskMatches": [],
+      "positiveSignals": [
+        {
+          "phrase": "authorized retailer",
+          "category": "Authenticity Verification Signal",
+          "severity": "positive",
+          "weight": -15,
+          "context": "...ges and USB-C charging. Authorized retailer listing with original p..."
+        },
+        {
+          "phrase": "official warranty",
+          "category": "Authenticity Verification Signal",
+          "severity": "positive",
+          "weight": -12,
+          "context": "...pt included, and 2-year official warranty. \n Aurora Direct Offici..."
+        },
+        {
+          "phrase": "receipt included",
+          "category": "Authenticity Verification Signal",
+          "severity": "positive",
+          "weight": -12,
+          "context": "...ith original packaging, receipt included, and 2-year official wa..."
+        },
+        {
+          "phrase": "original packaging",
+          "category": "Authenticity Verification Signal",
+          "severity": "positive",
+          "weight": -8,
+          "context": "...d retailer listing with original packaging, receipt included, and..."
+        }
+      ],
+      "explanation": "Detected 4 positive provenance/warranty signals with zero counterfeit keyword flags."
+    },
+    "weightsUsed": {
+      "crossModal": 0.45,
+      "price": 0.3,
+      "keyword": 0.25
+    },
+    "recommendations": [
+      "Visual features align with authentic retail units. Ensure standard marketplace buyer escrow is maintained during delivery."
+    ]
+  }
+]

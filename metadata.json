@@ -1,0 +1,6 @@
+{
+  "name": "SafeShop AI",
+  "description": "AI-powered fake product detection workbench using OpenAI CLIP vision-language transformer for universal multi-product verification combined with price and keyword risk engines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
