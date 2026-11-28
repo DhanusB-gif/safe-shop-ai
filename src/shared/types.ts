@@ -183,6 +183,8 @@ export interface ExtractedProductInfo {
   currency?: string;
   description?: string;
   imageUrl?: string;
+  imageBase64?: string;
+  imageMimeType?: string;
   marketplace?: string;
   sellerName?: string;
   rating?: number;

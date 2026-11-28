@@ -249,8 +249,24 @@ export function ProductInspector({
         if (data.categorySuggestion && data.categorySuggestion !== 'auto_detect') {
           setCategory(data.categorySuggestion);
         }
+        if (data.imageBase64) {
+          setUploadedDataUrl(data.imageBase64);
+          setUploadedMimeType(data.imageMimeType || 'image/jpeg');
+          setSampleImagePath('');
+          setSelectedSampleId(null);
+          void triggerCategoryDetection(data.imageBase64, data.imageMimeType || 'image/jpeg', undefined);
+        } else if (data.imageUrl) {
+          setUploadedDataUrl(data.imageUrl);
+          setUploadedMimeType('image/jpeg');
+          setSampleImagePath('');
+          setSelectedSampleId(null);
+        }
         setProductUrl(urlInput.trim());
-        setUrlExtractNotice(`Listing extracted from ${data.marketplace}! Please verify details or upload a photo.`);
+        setUrlExtractNotice(
+          data.imageBase64 || data.imageUrl
+            ? `Listing data & product photo extracted successfully from ${data.marketplace}!`
+            : `Listing extracted from ${data.marketplace}! Please verify details or upload a photo.`
+        );
       } else {
         setUrlExtractNotice(data.message || 'Platform anti-bot challenge encountered. Please enter product details manually.');
       }

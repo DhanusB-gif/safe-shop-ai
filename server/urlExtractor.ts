@@ -70,6 +70,32 @@ function extractMetaTag(html: string, propertyOrName: string): string | null {
   return null;
 }
 
+async function fetchImageAsBase64(imageUrl: string): Promise<{ imageBase64?: string; imageMimeType?: string }> {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    const res = await fetch(imageUrl, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        Accept: 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
+      },
+    }).finally(() => clearTimeout(timeout));
+
+    if (!res.ok) return {};
+    const arrayBuffer = await res.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    const contentType = res.headers.get('content-type') || 'image/jpeg';
+    const mimeType = contentType.split(';')[0].trim().toLowerCase();
+    const imageBase64 = `data:${mimeType};base64,${buffer.toString('base64')}`;
+    return { imageBase64, imageMimeType: mimeType };
+  } catch (err) {
+    console.warn('[SafeShop AI] Notice: Could not pre-fetch remote product image:', err instanceof Error ? err.message : err);
+    return {};
+  }
+}
+
 export async function extractProductFromUrl(url: string): Promise<ExtractedProductInfo> {
   const marketplace = detectMarketplace(url);
   try {
@@ -136,7 +162,7 @@ export async function extractProductFromUrl(url: string): Promise<ExtractedProdu
       extractMetaTag(html, 'description') ||
       '';
 
-    const imageUrl =
+    let imageUrl: string | undefined =
       extractMetaTag(html, 'og:image') ||
       extractMetaTag(html, 'twitter:image') ||
       undefined;
@@ -152,7 +178,7 @@ export async function extractProductFromUrl(url: string): Promise<ExtractedProdu
     let currency =
       extractMetaTag(html, 'product:price:currency') ||
       extractMetaTag(html, 'og:price:currency') ||
-      (url.includes('.in') || marketplace === 'Flipkart' || marketplace === 'Meesho' ? 'INR' : 'USD');
+      (url.includes('.in') || marketplace === 'Flipkart' || marketplace === 'Meesho' || marketplace === 'Myntra' ? 'INR' : 'USD');
 
     // 2. Try JSON-LD parsing for richer structured data
     let brand: string | undefined;
@@ -176,11 +202,61 @@ export async function extractProductFromUrl(url: string): Promise<ExtractedProdu
             if (entity.aggregateRating?.ratingValue) rating = Number(entity.aggregateRating.ratingValue);
             if (entity.aggregateRating?.reviewCount) reviewCount = Number(entity.aggregateRating.reviewCount);
             if (entity.offers?.seller?.name) sellerName = entity.offers.seller.name;
+            if (!imageUrl && entity.image) {
+              if (Array.isArray(entity.image)) {
+                imageUrl = typeof entity.image[0] === 'string' ? entity.image[0] : entity.image[0]?.url;
+              } else if (typeof entity.image === 'string') {
+                imageUrl = entity.image;
+              } else if (entity.image?.url) {
+                imageUrl = entity.image.url;
+              }
+            }
           }
         } catch {
           // Ignore individual malformed JSON-LD scripts
         }
       }
+    }
+
+    // 3. Fallback extraction for Amazon / Flipkart / Myntra specific HTML tags
+    if (!imageUrl) {
+      // Amazon landing image
+      const amazonImgMatch = html.match(/data-a-dynamic-image=["']\{&quot;(https:\/\/[^&]+)&quot;/i) ||
+                             html.match(/id=["']landingImage["'][^>]+src=["']([^"']+)["']/i);
+      if (amazonImgMatch?.[1]) {
+        imageUrl = amazonImgMatch[1];
+      }
+      // Flipkart image
+      const flipkartImgMatch = html.match(/src=["'](https:\/\/rukminim\d?\.flixcart\.com\/image\/[^"']+)["']/i);
+      if (flipkartImgMatch?.[1]) {
+        imageUrl = flipkartImgMatch[1];
+      }
+      // Link rel image_src
+      const linkImgMatch = html.match(/<link[^>]+rel=["']image_src["'][^>]+href=["']([^"']+)["']/i);
+      if (linkImgMatch?.[1]) {
+        imageUrl = linkImgMatch[1];
+      }
+    }
+
+    // 4. Infer brand from URL path if not found (e.g. /levis/, /apple/, /acer/)
+    if (!brand) {
+      const pathSegments = parsedUrl.pathname.toLowerCase().split(/[/_-]/);
+      const knownBrands = ['levis', 'levi', 'apple', 'acer', 'milton', 'nike', 'adidas', 'puma', 'boat', 'sony', 'samsung', 'asus', 'hp', 'dell', 'lenovo', 'zara', 'fastrack', 'titan', 'casio'];
+      for (const segment of pathSegments) {
+        if (knownBrands.includes(segment)) {
+          brand = segment.charAt(0).toUpperCase() + segment.slice(1);
+          break;
+        }
+      }
+    }
+
+    // 5. If imageUrl is found, fetch it on the server and convert to Base64 so browser can preview without CORS
+    let imageBase64: string | undefined;
+    let imageMimeType: string | undefined;
+    if (imageUrl) {
+      const fetched = await fetchImageAsBase64(imageUrl);
+      imageBase64 = fetched.imageBase64;
+      imageMimeType = fetched.imageMimeType;
     }
 
     const categorySuggestion = inferCategoryFromText(`${title} ${description}`);
@@ -194,12 +270,16 @@ export async function extractProductFromUrl(url: string): Promise<ExtractedProdu
       price,
       currency,
       imageUrl,
+      imageBase64,
+      imageMimeType,
       sellerName: sellerName || `${marketplace} Seller`,
       rating,
       reviewCount,
       categorySuggestion,
       success: Boolean(title || description || imageUrl || price),
-      message: title ? `Extracted listing data successfully from ${marketplace}.` : `Retrieved page from ${marketplace}, but minimal metadata was exposed.`,
+      message: title
+        ? `Extracted listing data & product photo successfully from ${marketplace}.`
+        : `Retrieved page from ${marketplace}, but minimal metadata was exposed.`,
     };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
