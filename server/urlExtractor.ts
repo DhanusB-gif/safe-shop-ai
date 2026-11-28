@@ -23,35 +23,56 @@ function inferCategoryFromText(text: string): ProductCategory {
   if (lower.includes('water bottle') || lower.includes('flask') || lower.includes('thermos') || lower.includes('sipper') || lower.includes('tumbler')) {
     return 'water_bottle';
   }
-  if (lower.includes('iphone') || lower.includes('smartphone') || lower.includes('galaxy s') || lower.includes('oneplus') || lower.includes('redmi') || lower.includes('pixel')) {
+  if (lower.includes('iphone') || lower.includes('smartphone') || lower.includes('galaxy s') || lower.includes('oneplus') || lower.includes('redmi') || lower.includes('pixel') || lower.includes('mobile')) {
     return 'smartphone';
   }
   if (lower.includes('charger') || lower.includes('cable') || lower.includes('adapter') || lower.includes('power bank') || lower.includes('lightning') || lower.includes('usb-c')) {
     return 'charger_cable';
   }
-  if (lower.includes('headphone') || lower.includes('earphone') || lower.includes('earbuds') || lower.includes('airpods') || lower.includes('audio') || lower.includes('speaker')) {
+  if (lower.includes('headphone') || lower.includes('earphone') || lower.includes('earbuds') || lower.includes('airpods') || lower.includes('audio') || lower.includes('speaker') || lower.includes('soundbar')) {
     return 'audio';
   }
-  if (lower.includes('shoe') || lower.includes('sneaker') || lower.includes('boot') || lower.includes('sandal') || lower.includes('loafers')) {
+  if (lower.includes('laptop') || lower.includes('notebook') || lower.includes('macbook') || lower.includes('computer') || lower.includes('pc') || lower.includes('tablet') || lower.includes('ipad') || lower.includes('monitor') || lower.includes('electronics')) {
+    return 'electronics';
+  }
+  if (lower.includes('shoe') || lower.includes('sneaker') || lower.includes('boot') || lower.includes('sandal') || lower.includes('loafers') || lower.includes('footwear') || lower.includes('heels')) {
     return 'footwear';
   }
-  if (lower.includes('watch') || lower.includes('chronograph') || lower.includes('timepiece') || lower.includes('rolex') || lower.includes('tag heuer')) {
+  if (lower.includes('watch') || lower.includes('chronograph') || lower.includes('timepiece') || lower.includes('rolex') || lower.includes('tag heuer') || lower.includes('smartwatch')) {
     return 'watches';
   }
-  if (lower.includes('bag') || lower.includes('handbag') || lower.includes('purse') || lower.includes('tote') || lower.includes('backpack') || lower.includes('wallet')) {
+  if (lower.includes('bag') || lower.includes('handbag') || lower.includes('purse') || lower.includes('tote') || lower.includes('backpack') || lower.includes('wallet') || lower.includes('luggage') || lower.includes('suitcase')) {
     return 'handbags';
   }
   if (lower.includes('perfume') || lower.includes('cologne') || lower.includes('fragrance') || lower.includes('eau de parfum') || lower.includes('edt')) {
     return 'fragrance';
   }
-  if (lower.includes('serum') || lower.includes('cream') || lower.includes('lipstick') || lower.includes('makeup') || lower.includes('cosmetic') || lower.includes('skincare')) {
+  if (lower.includes('serum') || lower.includes('cream') || lower.includes('lipstick') || lower.includes('makeup') || lower.includes('cosmetic') || lower.includes('skincare') || lower.includes('lotion')) {
     return 'cosmetics';
   }
-  if (lower.includes('t-shirt') || lower.includes('shirt') || lower.includes('hoodie') || lower.includes('jacket') || lower.includes('jeans') || lower.includes('dress') || lower.includes('pants')) {
+  if (lower.includes('t-shirt') || lower.includes('shirt') || lower.includes('hoodie') || lower.includes('jacket') || lower.includes('jeans') || lower.includes('dress') || lower.includes('pants') || lower.includes('shorts') || lower.includes('apparel') || lower.includes('clothing') || lower.includes('bottomwear') || lower.includes('topwear') || lower.includes('kurta')) {
     return 'apparel';
   }
-  if (lower.includes('kitchen') || lower.includes('blender') || lower.includes('cookware') || lower.includes('appliance') || lower.includes('mixer')) {
+  if (lower.includes('kitchen') || lower.includes('blender') || lower.includes('cookware') || lower.includes('appliance') || lower.includes('mixer') || lower.includes('kettle') || lower.includes('fryer')) {
     return 'kitchen_home';
+  }
+  if (lower.includes('chair') || lower.includes('table') || lower.includes('desk') || lower.includes('sofa') || lower.includes('bed') || lower.includes('lamp') || lower.includes('furniture') || lower.includes('decor')) {
+    return 'furniture_decor';
+  }
+  if (lower.includes('toy') || lower.includes('action figure') || lower.includes('lego') || lower.includes('board game') || lower.includes('puzzle') || lower.includes('gaming console')) {
+    return 'toys_games';
+  }
+  if (lower.includes('book') || lower.includes('novel') || lower.includes('textbook') || lower.includes('notebook') || lower.includes('stationery')) {
+    return 'books_stationery';
+  }
+  if (lower.includes('fitness') || lower.includes('yoga') || lower.includes('gym') || lower.includes('dumbbell') || lower.includes('treadmill') || lower.includes('sports')) {
+    return 'sports_fitness';
+  }
+  if (lower.includes('snack') || lower.includes('tea') || lower.includes('coffee') || lower.includes('biscuit') || lower.includes('grocery') || lower.includes('beverage')) {
+    return 'grocery_packaged';
+  }
+  if (lower.includes('necklace') || lower.includes('ring') || lower.includes('earring') || lower.includes('bracelet') || lower.includes('jewelry') || lower.includes('gold') || lower.includes('diamond')) {
+    return 'jewelry';
   }
   return 'auto_detect';
 }
@@ -70,7 +91,7 @@ function extractMetaTag(html: string, propertyOrName: string): string | null {
   return null;
 }
 
-async function fetchImageAsBase64(imageUrl: string): Promise<{ imageBase64?: string; imageMimeType?: string }> {
+export async function fetchImageAsBase64(imageUrl: string): Promise<{ imageBase64?: string; imageMimeType?: string }> {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 6000);
@@ -231,10 +252,41 @@ export async function extractProductFromUrl(url: string): Promise<ExtractedProdu
       if (flipkartImgMatch?.[1]) {
         imageUrl = flipkartImgMatch[1];
       }
+      // Meesho image
+      const meeshoImgMatch = html.match(/src=["'](https:\/\/images\.meesho\.com\/images\/products\/[^"']+)["']/i);
+      if (meeshoImgMatch?.[1]) {
+        imageUrl = meeshoImgMatch[1];
+      }
       // Link rel image_src
       const linkImgMatch = html.match(/<link[^>]+rel=["']image_src["'][^>]+href=["']([^"']+)["']/i);
       if (linkImgMatch?.[1]) {
         imageUrl = linkImgMatch[1];
+      }
+      // Generic product image tag fallback
+      if (!imageUrl) {
+        const genericImgMatch = html.match(/<img[^>]+src=["'](https:\/\/[^"']+\.(?:jpg|jpeg|png|webp))["']/i);
+        if (genericImgMatch?.[1] && !genericImgMatch[1].toLowerCase().includes('logo') && !genericImgMatch[1].toLowerCase().includes('icon') && !genericImgMatch[1].toLowerCase().includes('banner')) {
+          imageUrl = genericImgMatch[1];
+        }
+      }
+    }
+
+    // Clean up title
+    if (title) {
+      title = title.replace(/\s*[-:|]\s*(?:Amazon(?:\.in)?|Flipkart|Meesho|Myntra|Buy Online|Official Online Store).*$/i, '').trim();
+    }
+
+    // Price fallback regex if JSON-LD or meta tags didn't provide price
+    if (!price) {
+      const priceRegexMatch =
+        html.match(/(?:discountedPrice|sellingPrice|finalPrice|specialPrice|offerPrice)["':\s]+([0-9.]+)/i) ||
+        html.match(/(?:class=["'][^"']*price[^"']*["'][^>]*>|itemprop=["']price["'][^>]*>)\s*(?:₹|Rs\.?|\$)?\s*([0-9,]+(?:\.[0-9]{2})?)/i) ||
+        html.match(/(?:₹|Rs\.?)\s*([0-9,]{2,10})/i);
+      if (priceRegexMatch?.[1]) {
+        const cleanPrice = Number(priceRegexMatch[1].replace(/,/g, ''));
+        if (Number.isFinite(cleanPrice) && cleanPrice > 0) {
+          price = cleanPrice;
+        }
       }
     }
 

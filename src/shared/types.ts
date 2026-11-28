@@ -47,6 +47,7 @@ export interface AnalysisRequest {
   isUnbranded?: boolean;
   imageBase64?: string;
   imageMimeType?: string;
+  imageUrl?: string;
   sampleImagePath?: string;
   weights?: Partial<FusionWeights>;
 }

@@ -18,7 +18,7 @@ import {
   resolveBenchmarkMsrp,
 } from './riskEngine.ts';
 import { autoDetectCategory, getClipPipeline, runCrossModalClipAnalysis } from './clipAnalyzer.ts';
-import { extractProductFromUrl } from './urlExtractor.ts';
+import { extractProductFromUrl, fetchImageAsBase64 } from './urlExtractor.ts';
 
 const PORT = 3000;
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
@@ -310,6 +310,17 @@ export function createApp(): Express {
         imageBuffer = Buffer.from(cleaned, 'base64');
         imageMimeType = mime;
         imagePreviewUrl = `data:${mime};base64,${cleaned}`;
+      } else if (typeof body.imageUrl === 'string' && body.imageUrl.startsWith('http')) {
+        const fetched = await fetchImageAsBase64(body.imageUrl);
+        if (fetched.imageBase64) {
+          const cleaned = fetched.imageBase64.replace(/^data:image\/[a-zA-Z+]+;base64,/, '').trim();
+          imageBuffer = Buffer.from(cleaned, 'base64');
+          imageMimeType = fetched.imageMimeType || 'image/jpeg';
+          imagePreviewUrl = fetched.imageBase64;
+        } else {
+          res.status(400).json({ error: 'Could not retrieve product photo from the URL. Please upload an image.' });
+          return;
+        }
       } else if (typeof body.sampleImagePath === 'string' && body.sampleImagePath.trim().length > 0) {
         const sample = resolveSampleImage(body.sampleImagePath.trim());
         imageBuffer = sample.buffer;
