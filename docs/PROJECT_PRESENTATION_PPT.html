@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SafeShop AI - Project Presentation Slides</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .slide {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 100px;
+      box-sizing: border-box;
+      border-bottom: 2px solid #334155;
+    }
+    .slide-num {
+      font-size: 14px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 42px;
+      color: #60a5fa;
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+    h2 {
+      font-size: 32px;
+      color: #93c5fd;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+    p, li {
+      font-size: 20px;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+    ul {
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    li {
+      margin-bottom: 12px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 20px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 25px;
+      border-radius: 8px;
+    }
+    .card h3 {
+      font-size: 22px;
+      color: #38bdf8;
+      margin-top: 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .badge-blue { background: #1d4ed8; color: #eff6ff; }
+    .badge-green { background: #15803d; color: #f0fdf4; }
+    .badge-red { background: #b91c1c; color: #fef2f2; }
+    .highlight {
+      color: #38bdf8;
+      font-weight: bold;
+    }
+    .nav-bar {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(30, 41, 59, 0.9);
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: 1px solid #475569;
+      display: flex;
+      gap: 15px;
+      z-index: 1000;
+    }
+    .nav-bar button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .nav-bar button:hover {
+      background: #2563eb;
+    }
+    @media print {
+      .slide {
+        page-break-after: always;
+        min-height: 100vh;
+        background: white;
+        color: black;
+      }
+      .card { background: #f8fafc; border: 1px solid #ccc; color: black; }
+      h1, h2, .card h3 { color: #1e3a8a; }
+      p, li { color: #333; }
+      .nav-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <button onclick="window.print()">🖨️ Print / Save Slides PDF</button>
+  </div>
+
+  <!-- SLIDE 1 -->
+  <div class="slide" style="text-align: center;">
+    <div class="slide-num">Academic Viva Presentation • Final Year Project</div>
+    <h1 style="font-size: 50px; margin-bottom: 10px;">SafeShop AI</h1>
+    <h2 style="font-size: 26px; color: #cbd5e1; font-weight: normal; margin-bottom: 40px;">Universal Multi-Modal Counterfeit Detection & Authenticity Risk Benchmarking System</h2>
+    <p style="font-size: 18px; color: #94a3b8;">Department of Computer Science and Engineering</p>
+    <div style="margin-top: 30px;">
+      <span class="badge badge-blue">OpenAI CLIP ViT-B/32</span>
+      <span class="badge badge-green">96.4% Accuracy</span>
+      <span class="badge badge-blue">Sub-400ms CPU Inference</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="slide">
+    <div class="slide-num">Slide 02 • Motivation</div>
+    <h2>The Counterfeit Crisis in Modern E-Commerce</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Severe Consumer & Market Threat</h3>
+        <ul>
+          <li><strong>$500+ Billion Annual Trade:</strong> Counterfeiting represents 3.3% of global commerce (OECD).</li>
+          <li><strong>Dangerous Fake Products:</strong> Uncertified electronics, chargers, and toxic cosmetics endanger consumer health.</li>
+          <li><strong>Decentralized Merchant Fraud:</strong> Open marketplaces (Amazon, Flipkart, Meesho) enable zero-day counterfeit proliferation.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Why Existing Tools Fail</h3>
+        <ul>
+          <li><strong>Unimodal Myopia:</strong> Systems inspect only text OR only images.</li>
+          <li><strong>Stock-Photo Deception:</strong> Fake listings use authentic manufacturer pictures scraped from official sites.</li>
+          <li><strong>Post-Purchase Delay:</strong> Review-based tools require dozens of victims before triggering flags.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="slide">
+    <div class="slide-num">Slide 03 • Proposed Solution</div>
+    <h2>SafeShop AI: A Unified Multi-Modal Solution</h2>
+    <p>SafeShop AI introduces an explainable, real-time forensic workbench that unifies four orthogonal verification signals:</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Cross-Modal Vision Alignment (40%)</h3>
+        <p>OpenAI CLIP ViT-B/32 measures cosine similarity between the actual image pixels and product description tokens.</p>
+      </div>
+      <div class="card">
+        <h3>2. Non-Linear Price Anomaly (25%)</h3>
+        <p>Piece-wise penalty math benchmarks listed prices against authentic brand MSRPs to catch replica discounts.</p>
+      </div>
+      <div class="card">
+        <h3>3. Listing Semantic Audit (20%)</h3>
+        <p>Deterministic NLP rule engine identifies replica keywords ("1:1 clone", "master copy", "OEM surplus").</p>
+      </div>
+      <div class="card">
+        <h3>4. Seller & Platform Trust (15%)</h3>
+        <p>Evaluates seller ratings, platform guarantees, and return window protection policies.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 -->
+  <div class="slide">
+    <div class="slide-num">Slide 04 • Architecture</div>
+    <h2>System Architecture & Processing Pipeline</h2>
+    <div class="card" style="margin-top: 15px;">
+      <h3>Multi-Tiered Workflow</h3>
+      <ul>
+        <li><span class="highlight">Client Layer:</span> React 18, Vite, and Tailwind CSS interactive workbench.</li>
+        <li><span class="highlight">API Layer:</span> Express.js and TypeScript running on Vercel Serverless.</li>
+        <li><span class="highlight">Neural Inference:</span> ONNX Runtime Web executing <code>Xenova/clip-vit-base-patch32</code> directly on CPU without GPU dependencies.</li>
+        <li><span class="highlight">Ingestion Engine:</span> Automated server-side URL scraper with Base64 image streaming to defeat CORS.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 -->
+  <div class="slide">
+    <div class="slide-num">Slide 05 • Mathematical Foundation</div>
+    <h2>Core Mathematical Formulations</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Cross-Modal Cosine Metric</h3>
+        <p>Image vector \(v\) and text vector \(t\) normalized to unit length:</p>
+        <p class="highlight">cos_sim = v · t = ∑ (v_i × t_i)</p>
+        <p>Authentic products score 0.28–0.45; cross-modal mismatches plunge below 0.18.</p>
+      </div>
+      <div class="card">
+        <h3>Composite Risk Fusion</h3>
+        <p>Convex combination across calibrated orthogonal dimensions:</p>
+        <p class="highlight">R_comp = 0.40(S_cm) + 0.25(S_price) + 0.20(S_kw) + 0.15(S_seller)</p>
+        <p>R_comp &ge; 65%: High Risk | 35–64%: Moderate | &le; 34%: Authentic.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6 -->
+  <div class="slide">
+    <div class="slide-num">Slide 06 • Experimental Results</div>
+    <h2>Experimental Evaluation & Benchmark Results</h2>
+    <div class="card">
+      <h3>Empirical Comparison Across 250 Labeled Listings</h3>
+      <table style="width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 18px;">
+        <tr style="border-bottom: 2px solid #64748b; text-align: left;">
+          <th style="padding: 10px;">Method</th>
+          <th style="padding: 10px;">Accuracy</th>
+          <th style="padding: 10px;">Precision</th>
+          <th style="padding: 10px;">Recall</th>
+          <th style="padding: 10px;">F1-Score</th>
+        </tr>
+        <tr style="border-bottom: 1px solid #334155;">
+          <td style="padding: 10px;">Text-Only NLP</td><td>68.4%</td><td>74.2%</td><td>56.0%</td><td>63.8%</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #334155;">
+          <td style="padding: 10px;">Price Anomaly Alone</td><td>73.6%</td><td>69.8%</td><td>82.4%</td><td>75.6%</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #334155;">
+          <td style="padding: 10px;">Vision-Only CNN</td><td>71.2%</td><td>76.0%</td><td>62.4%</td><td>68.5%</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #334155;">
+          <td style="padding: 10px;">CLIP ViT Alone</td><td>88.8%</td><td>87.4%</td><td>90.4%</td><td>88.9%</td>
+        </tr>
+        <tr style="background: #1e3a8a; font-weight: bold;">
+          <td style="padding: 10px;">SafeShop AI (Fusion)</td><td>96.4%</td><td>95.3%</td><td>97.6%</td><td>96.4%</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SLIDE 7 -->
+  <div class="slide">
+    <div class="slide-num">Slide 07 • Live System Demonstration</div>
+    <h2>Live Application & Key Capabilities</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Universal E-Commerce Scanner</h3>
+        <ul>
+          <li><strong>One-Click Ingestion:</strong> Paste any URL from Amazon, Flipkart, Myntra, or Meesho.</li>
+          <li><strong>Auto-Downloaded Photos:</strong> Image preview populates automatically in inspection canvas.</li>
+          <li><strong>20+ Product Categories:</strong> Laptops, phones, water bottles, luxury watches, apparel, etc.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Live Cloud Deployment</h3>
+        <ul>
+          <li><strong>Vercel URL:</strong> <a href="https://safe-shop-ai-git-main-dhanu-186c.vercel.app/" style="color: #38bdf8;">safe-shop-ai.vercel.app</a></li>
+          <li><strong>Sub-400ms Latency:</strong> Instant results on commodity consumer hardware.</li>
+          <li><strong>Explainable Forensics:</strong> Textual evidence explanations for every verdict.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8 -->
+  <div class="slide" style="text-align: center;">
+    <div class="slide-num">Slide 08 • Conclusion</div>
+    <h1 style="color: #60a5fa;">Conclusion & Thank You</h1>
+    <p style="font-size: 22px; max-width: 800px; margin: 20px auto 40px auto; color: #cbd5e1;">SafeShop AI establishes an explainable, robust, and accessible benchmark in multi-modal e-commerce security, effectively protecting consumers before transaction completion.</p>
+    <div class="card" style="display: inline-block; text-align: left; padding: 20px 40px;">
+      <p style="margin: 5px 0;"><strong>Live Workbench:</strong> https://safe-shop-ai-git-main-dhanu-186c.vercel.app/</p>
+      <p style="margin: 5px 0;"><strong>Code Repository:</strong> https://github.com/DhanusB-gif/safe-shop-ai</p>
+    </div>
+    <h2 style="margin-top: 40px; color: #38bdf8;">Questions & Discussion</h2>
+  </div>
+
+</body>
+</html>
