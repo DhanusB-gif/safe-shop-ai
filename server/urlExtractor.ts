@@ -378,6 +378,20 @@ export async function extractProductFromUrl(url: string): Promise<ExtractedProdu
         : `Retrieved page from ${marketplace}, but minimal metadata was exposed.`,
     };
   } catch (err) {
+    const slugInfo = extractDetailsFromUrlSlug(url);
+    if (slugInfo.title) {
+      return {
+        url,
+        marketplace,
+        title: slugInfo.title,
+        brand: slugInfo.brand,
+        categorySuggestion: slugInfo.categorySuggestion,
+        sellerName: `${marketplace} Seller`,
+        currency: url.includes('.in') || marketplace === 'Flipkart' || marketplace === 'Meesho' || marketplace === 'Myntra' ? 'INR' : 'USD',
+        success: true,
+        message: `Extracted listing title & category from URL! Direct network connection was restricted by the host. Please upload product photo and verify price.`,
+      };
+    }
     const msg = err instanceof Error ? err.message : String(err);
     return {
       url,
