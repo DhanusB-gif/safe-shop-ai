@@ -1,3 +1,4 @@
+import { exec } from 'node:child_process';
 import path from 'node:path';
 import express, { Request, Response } from 'express';
 import { createServer as createViteServer } from 'vite';
@@ -29,6 +30,20 @@ async function startServer() {
     console.log(`> Local:   http://localhost:${PORT}`);
     console.log(`> Network: http://${localIp}:${PORT} (Open on other laptops/phones)`);
     console.log(`======================================================\n`);
+
+    // Automatically open the website in the user's default browser!
+    try {
+      const url = `http://localhost:${PORT}`;
+      const openCmd =
+        process.platform === 'win32'
+          ? `start "" "${url}"`
+          : process.platform === 'darwin'
+          ? `open "${url}"`
+          : `xdg-open "${url}"`;
+      exec(openCmd);
+    } catch {
+      // Fallback quietly if headless
+    }
   });
 }
 
