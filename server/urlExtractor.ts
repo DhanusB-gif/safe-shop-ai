@@ -117,6 +117,29 @@ export async function fetchImageAsBase64(imageUrl: string): Promise<{ imageBase6
   }
 }
 
+function extractDetailsFromUrlSlug(url: string): { title?: string; brand?: string; categorySuggestion?: ProductCategory } {
+  try {
+    const parsed = new URL(url);
+    const pathParts = parsed.pathname.split('/').filter(Boolean);
+    const slug = pathParts.reduce((longest, part) => (part.length > longest.length ? part : longest), '');
+    if (slug && slug.includes('-') && slug.length > 5) {
+      const words = slug
+        .replace(/\.[a-zA-Z0-9]+$/, '')
+        .split(/[-_]/)
+        .filter((w) => !['dp', 'gp', 'product', 'p', 'buy', 'itm', 'in', 'en'].includes(w.toLowerCase()));
+      const formattedTitle = words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+      const categorySuggestion = inferCategoryFromText(formattedTitle);
+      const knownBrands = ['levis', 'apple', 'acer', 'milton', 'nike', 'adidas', 'puma', 'boat', 'sony', 'samsung', 'asus', 'hp', 'dell', 'lenovo', 'zara', 'fastrack', 'titan', 'casio'];
+      const brandWord = words.find((w) => knownBrands.includes(w.toLowerCase()));
+      const brand = brandWord ? brandWord.charAt(0).toUpperCase() + brandWord.slice(1) : undefined;
+      return { title: formattedTitle, brand, categorySuggestion };
+    }
+  } catch {
+    // Ignore URL parse error
+  }
+  return {};
+}
+
 export async function extractProductFromUrl(url: string): Promise<ExtractedProductInfo> {
   const marketplace = detectMarketplace(url);
   try {
@@ -145,11 +168,19 @@ export async function extractProductFromUrl(url: string): Promise<ExtractedProdu
     }).finally(() => clearTimeout(timeout));
 
     if (!response.ok) {
+      const slugInfo = extractDetailsFromUrlSlug(url);
       return {
         url,
         marketplace,
-        success: false,
-        message: `${marketplace} responded with status HTTP ${response.status}. Anti-bot verification or login may be required. Please enter details manually.`,
+        title: slugInfo.title,
+        brand: slugInfo.brand,
+        categorySuggestion: slugInfo.categorySuggestion,
+        sellerName: `${marketplace} Seller`,
+        currency: url.includes('.in') || marketplace === 'Flipkart' || marketplace === 'Meesho' || marketplace === 'Myntra' ? 'INR' : 'USD',
+        success: Boolean(slugInfo.title),
+        message: slugInfo.title
+          ? `Product details & category inferred from URL. Direct platform scraping returned status HTTP ${response.status} (anti-bot protection). Please verify details or upload a photo.`
+          : `${marketplace} responded with status HTTP ${response.status}. Anti-bot verification or login may be required. Please enter details manually.`,
       };
     }
 
@@ -162,11 +193,19 @@ export async function extractProductFromUrl(url: string): Promise<ExtractedProdu
       html.includes('robot check') ||
       html.includes('cf-browser-verification')
     ) {
+      const slugInfo = extractDetailsFromUrlSlug(url);
       return {
         url,
         marketplace,
-        success: false,
-        message: `${marketplace} anti-bot challenge encountered. Automated scraping is restricted by the platform. Please upload the product photo and enter specifications manually.`,
+        title: slugInfo.title,
+        brand: slugInfo.brand,
+        categorySuggestion: slugInfo.categorySuggestion,
+        sellerName: `${marketplace} Seller`,
+        currency: url.includes('.in') || marketplace === 'Flipkart' || marketplace === 'Meesho' || marketplace === 'Myntra' ? 'INR' : 'USD',
+        success: Boolean(slugInfo.title),
+        message: slugInfo.title
+          ? `Product title & category extracted from URL. Platform anti-bot challenge active — please upload image and verify pricing.`
+          : `${marketplace} anti-bot challenge encountered. Automated scraping is restricted by the platform. Please upload the product photo and enter specifications manually.`,
       };
     }
 
@@ -271,9 +310,14 @@ export async function extractProductFromUrl(url: string): Promise<ExtractedProdu
       }
     }
 
+    const slugInfo = extractDetailsFromUrlSlug(url);
+
     // Clean up title
     if (title) {
       title = title.replace(/\s*[-:|]\s*(?:Amazon(?:\.in)?|Flipkart|Meesho|Myntra|Buy Online|Official Online Store).*$/i, '').trim();
+    }
+    if (!title || title.toLowerCase() === 'site maintenance' || title.toLowerCase().includes('robot') || title.toLowerCase().includes('access denied')) {
+      if (slugInfo.title) title = slugInfo.title;
     }
 
     // Price fallback regex if JSON-LD or meta tags didn't provide price
