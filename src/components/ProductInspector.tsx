@@ -22,7 +22,7 @@ interface ProductInspectorProps {
   resetTrigger: number;
 }
 
-const CATEGORY_OPTIONS: { value: ProductCategory; label: string }[] = [
+export const CATEGORY_OPTIONS: { value: ProductCategory; label: string }[] = [
   { value: 'auto_detect', label: '✨ Auto-Detect with OpenAI CLIP' },
   { value: 'water_bottle', label: 'Water Bottles & Insulated Flasks' },
   { value: 'smartphone', label: 'Smartphones & Mobile Devices' },

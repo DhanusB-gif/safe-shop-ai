@@ -32,6 +32,7 @@ const ALLOWED_SAMPLE_FILENAMES = new Set([
   'sample_designer_sneakers_1795285019648.jpg',
   'sample_wireless_headphones_1795285019154.jpg',
   'sample_leather_handbag_1795285019544.jpg',
+  'sample_laptop.jpg',
 ]);
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
